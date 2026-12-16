@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZYRA — All-in-One HRMS &amp; Indian Payroll Software | People. Work. Growth.</title>
+  <meta name="description" content="ZYRA is a modern Human Resource Management System for growing teams. Automate attendance, shifts, multi-level leaves, Indian payroll (PF, ESI, PT, TDS), recruitment, and performance in one place.">
+  <meta property="og:title" content="ZYRA — People. Work. Growth.">
+  <meta property="og:description" content="All-in-One HRMS &amp; Indian Payroll Software for growing businesses.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/zyra-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-banner">
+    <span class="banner-pill">NEW</span>
+    <span>Built for Indian &amp; Global Teams — Automated PF, ESI, PT, TDS &amp; 1-Click PDF Payslips</span>
+    <a href="#demo">Book a Free Walkthrough →</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="ZYRA Home">
+        <img src="assets/zyra-mark.png" alt="ZYRA Logo" width="38" height="38" class="brand-logo" style="border-radius:10px;object-fit:cover;">
+        <div class="brand-text">
+          <img src="assets/zyra-wordmark-dark.svg" alt="ZYRA" style="height:18px;width:auto;display:block;">
+          <span class="brand-tag" style="margin-top:2px;">People. Work. Growth.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#portals">Portals</a>
+        <a href="#modules">Modules</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost js-app-login" target="_blank" rel="noopener">Login</a>
+        <a href="#demo" class="btn btn-primary btn-shine">Book Free Demo</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#portals">Portals</a>
+      <a href="#modules">Modules</a>
+      <a href="#workflow">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <div class="mobile-menu-actions">
+        <a href="#" class="btn btn-outline js-app-login" target="_blank" rel="noopener">Login to App</a>
+        <a href="#demo" class="btn btn-primary">Book Free Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-orb orb-1" aria-hidden="true"></div>
+      <div class="hero-orb orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge hero-anim" style="--delay: 0.05s">
+            <span class="pill-dot"></span>
+            14+ Integrated HR Modules • Ready to Deploy
+          </div>
+          <h1 class="hero-anim" style="--delay: 0.14s">
+            Manage Your People.<br>
+            <span class="text-gradient">Automate Payroll.</span><br>
+            Scale Faster.
+          </h1>
+          <p class="hero-subtitle hero-anim" style="--delay: 0.22s">
+            Replace messy spreadsheets and disconnected HR tools with <strong>ZYRA</strong> — a unified HRMS for attendance, shifts, multi-level leave approvals, Indian statutory payroll, recruitment, and performance reviews.
+          </p>
+
+          <div class="hero-ctas hero-anim" style="--delay: 0.30s">
+            <a href="#demo" class="btn btn-primary btn-lg btn-shine">
+              <span>Request a Live Demo</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#portals" class="btn btn-outline btn-lg">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Explore Portals</span>
+            </a>
+          </div>
+
+          <div class="hero-proof hero-anim" style="--delay: 0.36s">
+            <div class="proof-avatars" aria-hidden="true">
+              <span>PR</span>
+              <span>AK</span>
+              <span>MS</span>
+              <span>VR</span>
+            </div>
+            <div class="proof-text">
+              <div class="proof-stars">★★★★★ <strong>4.9/5</strong></div>
+              <span>Trusted by 50+ growing HR teams &amp; founders</span>
+            </div>
+          </div>
+
+          <div class="hero-trust hero-anim" style="--delay: 0.42s">
+            <div class="trust-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>PF, ESI, PT &amp; TDS Ready</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>4 Role-Based Portals</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>1-Click PDF &amp; Excel Reports</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Mockup with Aura & 3D Tilt -->
+        <div class="hero-visual hero-anim" style="--delay: 0.24s" aria-hidden="true">
+          <div class="hero-glow-ring"></div>
+
+          <div class="dashboard-card" id="heroCard">
+            <div class="dash-topbar">
+              <div class="dash-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="dash-title">app.zyra.in / admin</span>
+              <span class="dash-status"><span class="live-ping"></span>Live Sync</span>
+            </div>
+
+            <div class="dash-shell">
+              <!-- Mini App Sidebar (matches real ZYRA dark sidebar) -->
+              <aside class="dash-sidebar">
+                <div class="ds-brand">
+                  <img src="assets/zyra-mark.png" alt="ZYRA" width="20" height="20" style="border-radius:5px;object-fit:cover;">
+                  <img src="assets/zyra-wordmark.svg" alt="ZYRA" style="height:12px;width:auto;display:block;">
+                </div>
+                <div class="ds-nav">
+                  <span class="ds-item active"><i data-lucide="layout-grid"></i>Overview</span>
+                  <span class="ds-item"><i data-lucide="users"></i>Employees</span>
+                  <span class="ds-item"><i data-lucide="clock"></i>Attendance</span>
+                  <span class="ds-item"><i data-lucide="indian-rupee"></i>Payroll</span>
+                  <span class="ds-item"><i data-lucide="calendar"></i>Leaves</span>
+                  <span class="ds-item"><i data-lucide="bar-chart-2"></i>Reports</span>
+                </div>
+                <div class="ds-badge">RBAC • JWT</div>
+              </aside>
+
+              <!-- Main Console Canvas -->
+              <div class="dash-main">
+                <div class="dash-stats">
+                  <div class="stat-box">
+                    <span class="stat-label">Employees</span>
+                    <strong class="stat-value">148</strong>
+                    <span class="stat-delta positive">+12 mo</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Attendance</span>
+                    <strong class="stat-value">96.4%</strong>
+                    <span class="stat-delta positive">142 in</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Payroll</span>
+                    <strong class="stat-value">₹42.8L</strong>
+                    <span class="stat-delta">PF/ESI/TDS</span>
+                  </div>
+                </div>
+
+                <!-- Mini Animated Attendance & Payroll Bar -->
+                <div class="dash-chart-box">
+                  <div class="dcb-head">
+                    <span>Weekly Attendance Velocity</span>
+                    <span class="dcb-tag">+4.2% vs last wk</span>
+                  </div>
+                  <div class="dcb-bars">
+                    <div class="bar-col"><span style="--h: 72%"></span><small>M</small></div>
+                    <div class="bar-col"><span style="--h: 88%"></span><small>T</small></div>
+                    <div class="bar-col"><span style="--h: 94%"></span><small>W</small></div>
+                    <div class="bar-col"><span style="--h: 84%"></span><small>T</small></div>
+                    <div class="bar-col"><span style="--h: 96%"></span><small>F</small></div>
+                    <div class="bar-col active"><span style="--h: 98%"></span><small>S</small></div>
+                  </div>
+                </div>
+
+                <div class="dash-list">
+                  <div class="dash-list-header">
+                    <span>Automated Workflows</span>
+                    <span class="badge-soft">Auto-Routed</span>
+                  </div>
+                  <div class="dash-row">
+                    <div class="row-icon success"><i data-lucide="indian-rupee"></i></div>
+                    <div class="row-info">
+                      <strong>December Payroll Batch</strong>
+                      <span>148 PDF payslips generated</span>
+                    </div>
+                    <span class="row-tag success">Processed</span>
+                  </div>
+                  <div class="dash-row">
+                    <div class="row-icon warning"><i data-lucide="calendar-check"></i></div>
+                    <div class="row-info">
+                      <strong>Leave Approval — Design</strong>
+                      <span>Manager Approved → HR Sign-off</span>
+                    </div>
+                    <span class="row-tag warning">Step 2/2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-badges-row">
+            <div class="floating-badge">
+              <i data-lucide="file-text"></i>
+              <div>
+                <strong>PDF Payslip</strong>
+                <span>Downloaded in 1 click</span>
+              </div>
+            </div>
+
+            <div class="floating-badge">
+              <i data-lucide="shield-check"></i>
+              <div>
+                <strong>100% Statutory Ready</strong>
+                <span>PF, ESI, PT &amp; TDS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industry Marquee Strip -->
+    <section class="marquee-strip" aria-label="Industries Served">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span><i data-lucide="code-2"></i> IT &amp; SaaS Teams</span>
+          <span><i data-lucide="factory"></i> Manufacturing</span>
+          <span><i data-lucide="stethoscope"></i> Healthcare Clinics</span>
+          <span><i data-lucide="shopping-bag"></i> Retail &amp; D2C</span>
+          <span><i data-lucide="building-2"></i> Agencies &amp; Consulting</span>
+          <span><i data-lucide="truck"></i> Logistics &amp; Operations</span>
+          <span><i data-lucide="graduation-cap"></i> EdTech &amp; Institutions</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span><i data-lucide="code-2"></i> IT &amp; SaaS Teams</span>
+          <span><i data-lucide="factory"></i> Manufacturing</span>
+          <span><i data-lucide="stethoscope"></i> Healthcare Clinics</span>
+          <span><i data-lucide="shopping-bag"></i> Retail &amp; D2C</span>
+          <span><i data-lucide="building-2"></i> Agencies &amp; Consulting</span>
+          <span><i data-lucide="truck"></i> Logistics &amp; Operations</span>
+          <span><i data-lucide="graduation-cap"></i> EdTech &amp; Institutions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip with Animated Counters -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-item reveal">
+          <strong><span class="js-counter" data-target="14" data-suffix="+">0</span></strong>
+          <span>Integrated HR Modules</span>
+        </div>
+        <div class="metric-item reveal" style="--delay: 0.08s">
+          <strong><span class="js-counter" data-target="4" data-suffix="">0</span></strong>
+          <span>Dedicated Role Portals</span>
+        </div>
+        <div class="metric-item reveal" style="--delay: 0.16s">
+          <strong><span class="js-counter" data-target="80" data-suffix="%">0</span></strong>
+          <span>Faster Payroll Processing</span>
+        </div>
+        <div class="metric-item reveal" style="--delay: 0.24s">
+          <strong><span class="js-counter" data-target="100" data-suffix="%">0</span></strong>
+          <span>Indian Statutory Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Role-Based Portals Section -->
+    <section class="section" id="portals">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Built for Every Role</span>
+          <h2>One Platform. Tailored Experiences.</h2>
+          <p>Every team member sees exactly what they need — from Super Admin &amp; HR controls to Manager approvals and Employee self-service.</p>
+        </div>
+
+        <div class="portal-tabs reveal" role="tablist" aria-label="ZYRA Role Portals">
+          <button class="portal-tab active" data-portal="admin" role="tab" aria-selected="true">
+            <i data-lucide="shield"></i>
+            <span>Super Admin &amp; HR</span>
+          </button>
+          <button class="portal-tab" data-portal="manager" role="tab" aria-selected="false">
+            <i data-lucide="users"></i>
+            <span>Team Managers</span>
+          </button>
+          <button class="portal-tab" data-portal="employee" role="tab" aria-selected="false">
+            <i data-lucide="user-check"></i>
+            <span>Employee Self-Service</span>
+          </button>
+        </div>
+
+        <div class="portal-panel reveal" id="portalPanel">
+          <div class="portal-info">
+            <span class="portal-badge" id="portalBadge">HR &amp; Admin Control Center</span>
+            <h3 id="portalTitle">Run Your Entire HR &amp; Payroll Operations Effortlessly</h3>
+            <p id="portalDesc">Manage the full employee lifecycle from hiring to payslips, enforce company policies, and export audit-ready reports in seconds.</p>
+            <ul class="portal-features" id="portalFeatures">
+              <li><i data-lucide="check"></i><span>Complete employee directory, departments, designations &amp; bank details</span></li>
+              <li><i data-lucide="check"></i><span>Configurable salary structures with PF, ESI, PT &amp; TDS calculations</span></li>
+              <li><i data-lucide="check"></i><span>Shift schedules, holiday calendars &amp; attendance regularization</span></li>
+              <li><i data-lucide="check"></i><span>Company announcements, document expiry alerts &amp; PDF/Excel exports</span></li>
+            </ul>
+            <a href="#demo" class="btn btn-primary btn-shine">See This Portal in Action</a>
+          </div>
+
+          <div class="portal-preview" id="portalPreview">
+            <div class="preview-header">
+              <strong id="previewHeading">Admin / HR Quick Actions</strong>
+              <span class="preview-pill">Role: HR_ADMIN</span>
+            </div>
+            <div class="preview-cards" id="previewCards">
+              <div class="p-card">
+                <i data-lucide="wallet"></i>
+                <div>
+                  <strong>Process Monthly Payroll</strong>
+                  <span>Auto-calculate deductions &amp; generate PDF payslips</span>
+                </div>
+              </div>
+              <div class="p-card">
+                <i data-lucide="briefcase"></i>
+                <div>
+                  <strong>Recruitment Pipeline</strong>
+                  <span>Track applicants &amp; convert hires with 1 click</span>
+                </div>
+              </div>
+              <div class="p-card">
+                <i data-lucide="bar-chart-3"></i>
+                <div>
+                  <strong>Analytics &amp; Exports</strong>
+                  <span>Attendance, payroll &amp; attrition reports in PDF/Excel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules Bento Grid -->
+    <section class="section section-alt" id="modules">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Everything Included</span>
+          <h2>14 Powerful Modules. Zero Add-On Fees.</h2>
+          <p>Stop paying separately for attendance trackers, payroll tools, and recruitment sheets. ZYRA brings it all together.</p>
+        </div>
+
+        <div class="modules-grid">
+          <article class="module-card featured reveal" style="--delay: 0.04s">
+            <div class="module-icon"><i data-lucide="indian-rupee"></i></div>
+            <h3>Indian Statutory Payroll</h3>
+            <p>Flexible salary structures with automated <strong>PF, ESI, Professional Tax (PT), and TDS</strong> calculations. Run payroll batches and distribute branded PDF payslips in one click.</p>
+          </article>
+
+          <article class="module-card reveal" style="--delay: 0.08s">
+            <div class="module-icon"><i data-lucide="clock"></i></div>
+            <h3>Attendance &amp; Shifts</h3>
+            <p>Daily check-in/out tracking, break logs, late-mark &amp; overtime rules, shift scheduling, and attendance correction requests.</p>
+          </article>
+
+          <article class="module-card reveal" style="--delay: 0.12s">
+            <div class="module-icon"><i data-lucide="calendar-days"></i></div>
+            <h3>Multi-Level Leave Workflow</h3>
+            <p>Custom leave types, auto-updated balances, and structured <strong>Employee → Manager → HR</strong> approval routing with calendar visibility.</p>
+          </article>
+
+          <article class="module-card reveal" style="--delay: 0.16s">
+            <div class="module-icon"><i data-lucide="user-plus"></i></div>
+            <h3>Recruitment &amp; Onboarding</h3>
+            <p>Publish job openings, move candidates through interview stages, and convert selected candidates into employees with a single click.</p>
+          </article>
+
+          <article class="module-card reveal" style="--delay: 0.20s">
+            <div class="module-icon"><i data-lucide="target"></i></div>
+            <h3>Performance &amp; KPIs</h3>
+            <p>Set quarterly or annual goals, track KPI progress, record manager feedback, and maintain structured rating histories.</p>
+          </article>
+
+          <article class="module-card reveal" style="--delay: 0.24s">
+            <div class="module-icon"><i data-lucide="folder-lock"></i></div>
+            <h3>Document Vault</h3>
+            <p>Categorized employee records (IDs, offer letters, tax proofs) with expiry tracking and secure role-based downloads.</p>
+          </article>
+
+          <article class="module-card reveal" style="--delay: 0.28s">
+            <div class="module-icon"><i data-lucide="bell-ring"></i></div>
+            <h3>Notifications &amp; Announcements</h3>
+            <p>Keep everyone aligned with real-time in-app alerts for approvals, payslips, and company-wide announcements.</p>
+          </article>
+
+          <article class="module-card reveal" style="--delay: 0.32s">
+            <div class="module-icon"><i data-lucide="file-spreadsheet"></i></div>
+            <h3>Reports &amp; Settings</h3>
+            <p>Interactive analytics with one-click <strong>PDF &amp; Excel exports</strong>, custom company policies, and Light/Dark mode support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works / 48-Hour Onboarding Timeline -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Go Live in 48 Hours</span>
+          <h2>Simple 3-Step Onboarding</h2>
+          <p>No 6-month ERP implementations. Get your entire team running on ZYRA in just two days.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal" style="--delay: 0.05s">
+            <div class="step-num">01</div>
+            <div class="step-icon"><i data-lucide="sliders-horizontal"></i></div>
+            <h3>Configure Policies</h3>
+            <p>Set your working hours, shift rules, holiday calendar, leave types, and PF/ESI/PT salary templates.</p>
+          </div>
+
+          <div class="step-card reveal" style="--delay: 0.15s">
+            <div class="step-num">02</div>
+            <div class="step-icon"><i data-lucide="upload-cloud"></i></div>
+            <h3>Import Your Team</h3>
+            <p>Add employees, assign managers &amp; departments, and send instant login invites to everyone.</p>
+          </div>
+
+          <div class="step-card reveal" style="--delay: 0.25s">
+            <div class="step-num">03</div>
+            <div class="step-icon"><i data-lucide="rocket"></i></div>
+            <h3>Run Payroll &amp; Scale</h3>
+            <p>Track attendance live, approve leaves in 1 click, and generate audit-ready PDF payslips every month.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="section section-alt" id="comparison">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Why Switch to ZYRA</span>
+          <h2>Leave Manual HR Chaos Behind</h2>
+          <p>See how growing companies save 15+ hours every week after moving from spreadsheets to ZYRA.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="compare-card old reveal" style="--delay: 0.05s">
+            <div class="compare-head">
+              <span class="compare-badge muted">Before ZYRA</span>
+              <h3>Spreadsheets &amp; WhatsApp HR</h3>
+            </div>
+            <ul>
+              <li><i data-lucide="x"></i><span>Chasing attendance logs across Excel sheets</span></li>
+              <li><i data-lucide="x"></i><span>Manual PF, ESI &amp; TDS math prone to errors</span></li>
+              <li><i data-lucide="x"></i><span>Leave requests lost in emails &amp; chat messages</span></li>
+              <li><i data-lucide="x"></i><span>Employees constantly asking HR for payslips</span></li>
+              <li><i data-lucide="x"></i><span>No visibility into hiring pipeline or KPIs</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card new reveal" style="--delay: 0.15s">
+            <div class="compare-head">
+              <span class="compare-badge brand">With ZYRA</span>
+              <h3>Automated, Audit-Ready HRMS</h3>
+            </div>
+            <ul>
+              <li><i data-lucide="check"></i><span>Real-time attendance, breaks &amp; shift tracking</span></li>
+              <li><i data-lucide="check"></i><span>1-click payroll with statutory deductions &amp; PDFs</span></li>
+              <li><i data-lucide="check"></i><span>Transparent Employee → Manager → HR approvals</span></li>
+              <li><i data-lucide="check"></i><span>24/7 Employee Self-Service for payslips &amp; docs</span></li>
+              <li><i data-lucide="check"></i><span>Live dashboards &amp; instant PDF/Excel exports</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Simple, Transparent Pricing</span>
+          <h2>Plans That Grow With Your Team</h2>
+          <p>Start small and scale effortlessly. No hidden setup fees or surprise module charges.</p>
+
+          <div class="billing-toggle" role="group" aria-label="Billing Cycle">
+            <button class="billing-btn active" data-billing="monthly">Monthly</button>
+            <button class="billing-btn" data-billing="annual">Annual <span class="save-pill">Save 20%</span></button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card reveal" style="--delay: 0.05s">
+            <div class="price-top">
+              <h3>Starter</h3>
+              <p>For small teams digitizing HR &amp; attendance.</p>
+              <div class="price-amount">
+                <span class="currency">₹</span>
+                <strong class="js-price" data-monthly="2,999" data-annual="2,399">2,999</strong>
+                <span class="period">/month</span>
+              </div>
+              <span class="price-note">Up to 25 employees included</span>
+            </div>
+            <ul class="price-list">
+              <li><i data-lucide="check"></i><span>Employee Directory &amp; Profiles</span></li>
+              <li><i data-lucide="check"></i><span>Attendance, Shifts &amp; Holidays</span></li>
+              <li><i data-lucide="check"></i><span>Leave Management &amp; Approvals</span></li>
+              <li><i data-lucide="check"></i><span>Employee Self-Service Portal</span></li>
+              <li><i data-lucide="check"></i><span>Email &amp; Chat Support</span></li>
+            </ul>
+            <a href="#demo" class="btn btn-outline btn-block js-select-plan" data-plan="Starter">Get Started</a>
+          </div>
+
+          <div class="price-card popular reveal" style="--delay: 0.14s">
+            <div class="popular-tag">Most Popular</div>
+            <div class="price-top">
+              <h3>Growth</h3>
+              <p>Complete HRMS + Indian Payroll automation.</p>
+              <div class="price-amount">
+                <span class="currency">₹</span>
+                <strong class="js-price" data-monthly="5,999" data-annual="4,799">5,999</strong>
+                <span class="period">/month</span>
+              </div>
+              <span class="price-note">Up to 100 employees included</span>
+            </div>
+            <ul class="price-list">
+              <li><i data-lucide="check"></i><span>Everything in Starter</span></li>
+              <li><i data-lucide="check"></i><span>Indian Payroll (PF, ESI, PT, TDS) + PDFs</span></li>
+              <li><i data-lucide="check"></i><span>Recruitment &amp; 1-Click Onboarding</span></li>
+              <li><i data-lucide="check"></i><span>Performance KPIs &amp; Reviews</span></li>
+              <li><i data-lucide="check"></i><span>Document Vault &amp; PDF/Excel Reports</span></li>
+            </ul>
+            <a href="#demo" class="btn btn-primary btn-block btn-shine js-select-plan" data-plan="Growth">Book Free Demo</a>
+          </div>
+
+          <div class="price-card reveal" style="--delay: 0.22s">
+            <div class="price-top">
+              <h3>Enterprise</h3>
+              <p>Custom deployment, branding &amp; dedicated support.</p>
+              <div class="price-amount">
+                <strong class="custom-price">Custom</strong>
+              </div>
+              <span class="price-note">Unlimited employees &amp; branches</span>
+            </div>
+            <ul class="price-list">
+              <li><i data-lucide="check"></i><span>Everything in Growth</span></li>
+              <li><i data-lucide="check"></i><span>Dedicated Cloud or On-Premise Hosting</span></li>
+              <li><i data-lucide="check"></i><span>Custom Domain &amp; White-Labeling</span></li>
+              <li><i data-lucide="check"></i><span>Data Migration &amp; Team Training</span></li>
+              <li><i data-lucide="check"></i><span>Dedicated Account Manager</span></li>
+            </ul>
+            <a href="#demo" class="btn btn-outline btn-block js-select-plan" data-plan="Enterprise">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section section-alt" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Customer Stories</span>
+          <h2>Loved by HR Teams &amp; Founders</h2>
+          <p>See why growing companies trust ZYRA to run their people operations every single day.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal" style="--delay: 0.05s">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Earlier our payroll took 3 full days in Excel with PF and TDS errors. With ZYRA, we process 90+ salaries and send PDF payslips in under 20 minutes."</p>
+            <div class="author">
+              <div class="avatar">PR</div>
+              <div>
+                <strong>Priya Ramanathan</strong>
+                <span>HR Manager • TechNova Solutions</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal" style="--delay: 0.14s">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"The Manager and Employee portals cut our daily HR Slack pings by half. Everyone checks their own attendance, leave balance, and documents."</p>
+            <div class="author">
+              <div class="avatar">AK</div>
+              <div>
+                <strong>Arun Kumar</strong>
+                <span>Founder • CraftGrid Studios</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal" style="--delay: 0.22s">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"From tracking job candidates to converting them into employees with shift schedules, ZYRA gave us a clean, reliable system from day one."</p>
+            <div class="author">
+              <div class="avatar">MS</div>
+              <div>
+                <strong>Meera Sundaram</strong>
+                <span>Operations Head • MedPulse Care</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Got Questions?</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-question" aria-expanded="true">
+              <span>Does ZYRA support Indian statutory payroll (PF, ESI, PT, TDS)?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! ZYRA includes configurable salary structures with built-in support for Provident Fund (PF), Employee State Insurance (ESI), Professional Tax (PT), and TDS, along with instant PDF payslip generation for every employee.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can we host ZYRA on our own server or cloud?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. ZYRA is built on Django REST Framework and MySQL, so we offer both managed cloud hosting and dedicated / on-premise deployment for Enterprise clients.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How long does it take to onboard our company?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Most companies go live within 24–48 hours. We help you set up departments, shifts, leave policies, and import your existing employee roster.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is employee data secure with role-based access?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Absolutely. ZYRA uses JWT authentication and strict Role-Based Access Control (Super Admin, HR Admin, Manager, and Employee) so sensitive payroll and document data is only visible to authorized roles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book Demo / Contact Section -->
+    <section class="section demo-section" id="demo">
+      <div class="hero-orb orb-demo" aria-hidden="true"></div>
+      <div class="container demo-grid">
+        <div class="demo-copy reveal">
+          <span class="section-eyebrow">Start Today</span>
+          <h2>Ready to Upgrade Your HR &amp; Payroll?</h2>
+          <p>Book a personalized 20-minute walkthrough of ZYRA. We'll show you how it fits your exact team size, shift rules, and payroll structure.</p>
+
+          <div class="demo-highlights">
+            <div class="dh-item">
+              <i data-lucide="zap"></i>
+              <div>
+                <strong>Live Product Walkthrough</strong>
+                <span>See Admin, Manager &amp; Employee portals live</span>
+              </div>
+            </div>
+            <div class="dh-item">
+              <i data-lucide="sliders"></i>
+              <div>
+                <strong>Tailored to Your Policies</strong>
+                <span>We map your leave, shift &amp; salary rules</span>
+              </div>
+            </div>
+            <div class="dh-item">
+              <i data-lucide="message-circle"></i>
+              <div>
+                <strong>Fast WhatsApp &amp; Email Support</strong>
+                <span>Get instant answers from our product team</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-form-card reveal" style="--delay: 0.12s">
+          <h3>Request a Free Demo</h3>
+          <form id="demoForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Your Name *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g. Karthik Raja" required>
+              </div>
+              <div class="form-group">
+                <label for="companyName">Company Name *</label>
+                <input type="text" id="companyName" name="companyName" placeholder="e.g. Acme Tech Pvt Ltd" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="workEmail">Work Email *</label>
+                <input type="email" id="workEmail" name="workEmail" placeholder="you@company.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone / WhatsApp *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="teamSize">Team Size</label>
+                <select id="teamSize" name="teamSize">
+                  <option value="1-25">1 – 25 employees</option>
+                  <option value="26-100" selected>26 – 100 employees</option>
+                  <option value="101-500">101 – 500 employees</option>
+                  <option value="500+">500+ employees</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="interestedPlan">Interested Plan</label>
+                <select id="interestedPlan" name="interestedPlan">
+                  <option value="Starter">Starter</option>
+                  <option value="Growth" selected>Growth (Most Popular)</option>
+                  <option value="Enterprise">Enterprise</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block btn-shine">
+              <span>Book My Free Demo</span>
+              <i data-lucide="send"></i>
+            </button>
+
+            <div class="form-alt">
+              <span>Prefer instant chat?</span>
+              <a href="#" class="whatsapp-link js-whatsapp-direct" target="_blank" rel="noopener">
+                <i data-lucide="message-square"></i>
+                Chat on WhatsApp
+              </a>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand">
+          <img src="assets/zyra-mark.png" alt="ZYRA Logo" width="34" height="34" style="border-radius:9px;object-fit:cover;">
+          <div class="brand-text">
+            <img src="assets/zyra-wordmark.svg" alt="ZYRA" style="height:16px;width:auto;display:block;">
+            <span class="brand-tag" style="margin-top:2px;">People. Work. Growth.</span>
+          </div>
+        </a>
+        <p>Modern Human Resource Management System built to simplify attendance, leave, Indian payroll, recruitment, and performance.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#portals">Role Portals</a>
+        <a href="#modules">HR Modules</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Access</h4>
+        <a href="#" class="js-app-login" target="_blank" rel="noopener">Customer Login</a>
+        <a href="#demo">Book a Demo</a>
+        <a href="#" class="js-whatsapp-direct" target="_blank" rel="noopener">WhatsApp Sales</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> ZYRA HRMS. All rights reserved.</span>
+      <span>Built for growing teams.</span>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Action -->
+  <a href="#" class="floating-wa js-whatsapp-direct" target="_blank" rel="noopener" aria-label="Chat with ZYRA Sales on WhatsApp">
+    <i data-lucide="message-circle"></i>
+    <span>Chat with Sales</span>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
