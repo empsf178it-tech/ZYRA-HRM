@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — ZYRA HRMS</title>
+  <link rel="icon" type="image/png" href="../assets/images/zyra-mark.png">
+
+  <link href="../assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <style>
+    .auth-split {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+
+    .auth-brand-pane {
+      background:
+        radial-gradient(ellipse 60% 50% at 44% 58%, rgba(245, 158, 11, 0.24) 0%, transparent 72%),
+        linear-gradient(115deg, #181414 0%, #7F1D1D 52%, #450A0A 100%);
+      background-size: 120% 120%;
+      color: #FFFFFF;
+      padding: 34px 52px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: none;
+      position: relative;
+      overflow: hidden;
+      animation: authGradientShift 14s ease-in-out infinite alternate;
+    }
+
+    .auth-brand-pane::before,
+    .auth-brand-pane::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 214, 153, 0.08) 45%, transparent 72%);
+      pointer-events: none;
+      animation: authOrbFloat 10s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    .auth-brand-pane::before {
+      width: 380px;
+      height: 380px;
+      top: -100px;
+      right: -90px;
+    }
+
+    .auth-brand-pane::after {
+      width: 290px;
+      height: 290px;
+      bottom: -80px;
+      left: -70px;
+      animation-delay: -5s;
+    }
+
+    .auth-brand-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at 35% 45%, rgba(0, 0, 0, 0.75) 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 35% 45%, rgba(0, 0, 0, 0.75) 0%, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+      animation: authGridDrift 24s linear infinite;
+    }
+
+    @keyframes authGradientShift {
+      0% {
+        background-position: 0% 30%;
+      }
+
+      100% {
+        background-position: 100% 70%;
+      }
+    }
+
+    @keyframes authGridDrift {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(42px, 42px, 0);
+      }
+    }
+
+    @keyframes authOrbFloat {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.65;
+      }
+
+      100% {
+        transform: translate3d(-22px, 26px, 0) scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes authLogoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes authFadeUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes authCardEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes authAmbientPulse {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.75;
+      }
+
+      100% {
+        transform: translate3d(18px, -14px, 0) scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    [data-theme="dark"] .auth-brand-pane {
+      background:
+        radial-gradient(ellipse 60% 50% at 44% 58%, rgba(245, 158, 11, 0.22) 0%, transparent 72%),
+        linear-gradient(115deg, #0D0D10 0%, #450A0A 54%, #181414 100%);
+      background-size: 120% 120%;
+    }
+
+    .auth-brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #141418;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+      animation: authLogoFloat 4s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .auth-brand-logo-wrap:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    .auth-brand-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        460px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 214, 153, 0.08) 40%,
+        transparent 70%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .auth-brand-pane:hover .auth-brand-spotlight {
+      opacity: 1;
+    }
+
+    .auth-wave-divider {
+      position: absolute;
+      top: 0;
+      right: -1px;
+      width: 78px;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(-8px 0 18px rgba(124, 45, 18, 0.14));
+    }
+
+    [data-theme="dark"] .auth-wave-divider {
+      filter: drop-shadow(-10px 0 22px rgba(0, 0, 0, 0.45));
+    }
+
+    .auth-wave-stars {
+      position: absolute;
+      top: 0;
+      right: 10px;
+      width: 64px;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .auth-wave-star {
+      position: absolute;
+      color: #FDE68A;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.65));
+      animation: authStarTwinkle 3.2s ease-in-out infinite;
+    }
+
+    .auth-wave-star svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .auth-wave-star.s1 { top: 15%; right: 26px; width: 14px; height: 14px; animation-delay: 0s; }
+    .auth-wave-star.s2 { top: 37%; right: 42px; width: 18px; height: 18px; animation-delay: 0.9s; color: #FFFFFF; }
+    .auth-wave-star.s3 { top: 61%; right: 22px; width: 12px; height: 12px; animation-delay: 1.7s; }
+    .auth-wave-star.s4 { top: 82%; right: 34px; width: 15px; height: 15px; animation-delay: 2.3s; color: #FCD34D; }
+
+    @keyframes authStarTwinkle {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.82) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(18deg);
+      }
+    }
+
+    .auth-brand-pane>*:not(.auth-brand-grid):not(.auth-brand-spotlight):not(.auth-wave-divider):not(.auth-wave-stars):not(.auth-brand-footer) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-stagger-1 {
+      animation: authFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+    }
+
+    .auth-stagger-2 {
+      animation: authFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+    }
+
+    .auth-stagger-3 {
+      animation: authFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+    }
+
+    .auth-stagger-4 {
+      animation: authFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+    }
+
+    .auth-stagger-5 {
+      animation: authFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+    }
+
+    .auth-stagger-6 {
+      animation: authFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+    }
+
+    .auth-feature-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 18px;
+      max-width: 500px;
+    }
+
+    .auth-feature-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 4px 10px;
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .auth-feature-tile:not(:last-child) {
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .auth-feature-tile:hover {
+      transform: translateY(-4px);
+    }
+
+    .auth-feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(124, 45, 18, 0.16);
+      transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .auth-feature-tile:hover .auth-feature-icon {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow: 0 10px 22px rgba(124, 45, 18, 0.28);
+    }
+
+    .auth-feature-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .auth-hero-showcase {
+      position: relative;
+      width: calc(100% + 104px);
+      margin: -12px -52px 0;
+      overflow: hidden;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 8%, rgba(0, 0, 0, 0.9) 16%, #000 24%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 8%, rgba(0, 0, 0, 0.9) 16%, #000 24%);
+      animation: authFadeUp 620ms cubic-bezier(0.22, 1, 0.36, 1) 440ms both;
+    }
+
+    .auth-hero-showcase::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(168, 72, 24, 0.25) 0%, transparent 14%);
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .auth-hero-showcase::after {
+      background: linear-gradient(180deg, rgba(145, 58, 18, 0.35) 0%, transparent 16%);
+    }
+
+    .auth-hero-showcase img {
+      display: block;
+      width: 100%;
+      height: 375px;
+      object-fit: cover;
+      object-position: center 72%;
+      filter: saturate(1.06) contrast(1.03);
+    }
+
+    .auth-script-tagline {
+      position: absolute;
+      top: 26px;
+      right: 34px;
+      z-index: 5;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #D97706;
+      transform: rotate(-3deg);
+      line-height: 1.25;
+      text-align: center;
+      pointer-events: none;
+      animation: authFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    }
+
+    [data-theme="dark"] .auth-script-tagline {
+      color: #FCD34D;
+    }
+
+    .auth-script-tagline::after {
+      content: "";
+      display: block;
+      width: 72%;
+      height: 2px;
+      margin: 4px auto 0;
+      background: linear-gradient(90deg, transparent, #F59E0B, transparent);
+      border-radius: 999px;
+    }
+
+    .auth-input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      z-index: 2;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.2s ease;
+    }
+
+    .auth-input-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .auth-input-ring:focus-within .auth-input-icon,
+    .auth-input-ring:hover .auth-input-icon {
+      color: #B91C1C;
+    }
+
+    .auth-input-ring.has-leading-icon .form-control {
+      padding-left: 40px;
+    }
+
+    .auth-form-pane {
+      background:
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.14), transparent 45%),
+        var(--bg-app);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-form-pane::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 120px;
+      bottom: -35px;
+      right: -55px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(220, 38, 38, 0.05));
+      transform: rotate(-38deg);
+      pointer-events: none;
+    }
+
+    .auth-theme-toggle {
+      position: fixed;
+      top: auto;
+      bottom: 22px;
+      right: 24px;
+      z-index: 20;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--forest-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    [data-theme="dark"] .auth-theme-toggle {
+      background: rgba(28, 25, 23, 0.88);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #FCD34D;
+    }
+
+    .auth-theme-toggle:hover {
+      background: var(--bg-surface-alt);
+      border-color: var(--champagne-gold);
+      transform: translateY(-2px) rotate(10deg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    [data-theme="dark"] .auth-theme-toggle {
+      color: var(--champagne-gold);
+    }
+
+    .auth-center-wrap {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .auth-mobile-brand {
+      display: none;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .auth-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #1C1917;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+    }
+
+    .auth-brand-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .auth-brand-tagline {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--champagne-gold);
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    .auth-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 36px 34px;
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.08), 0 4px 16px rgba(234, 88, 12, 0.05);
+      animation: authCardEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 8%, rgba(220, 38, 38, 0.7) 45%, rgba(253, 224, 71, 0.65) 55%, transparent 92%);
+      pointer-events: none;
+    }
+
+    .auth-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.08);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      color: #C2410C;
+      margin-bottom: 12px;
+    }
+
+    [data-theme="dark"] .auth-status-pill {
+      background: rgba(220, 38, 38, 0.14);
+      border-color: rgba(245, 158, 11, 0.28);
+      color: #FCD34D;
+    }
+
+    .auth-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+      animation: authLivePulse 2.2s ease-out infinite;
+    }
+
+    @keyframes authLivePulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    .auth-card:hover {
+      box-shadow: 0 28px 68px rgba(28, 25, 23, 0.11), 0 6px 20px rgba(234, 88, 12, 0.08);
+    }
+
+    [data-theme="dark"] .auth-card {
+      background: rgba(28, 25, 23, 0.9);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme="dark"] .auth-card:hover {
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    .auth-card .form-control {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .auth-input-ring {
+      position: relative;
+      border-radius: 10px;
+      padding: 2px;
+      overflow: hidden;
+      background: transparent;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .auth-input-ring::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(0deg);
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 215deg,
+        rgba(220, 38, 38, 0.35) 260deg,
+        #DC2626 305deg,
+        #FFB347 335deg,
+        transparent 360deg
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 0;
+    }
+
+    .auth-input-ring:hover::before,
+    .auth-input-ring:focus-within::before {
+      opacity: 1;
+      animation: authInputBorderSpin 2.2s linear infinite;
+    }
+
+    .auth-input-ring:hover,
+    .auth-input-ring:focus-within {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .auth-input-ring .form-control {
+      position: relative;
+      z-index: 1;
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+    }
+
+    .auth-input-ring:hover .form-control,
+    .auth-input-ring:focus-within .form-control {
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .auth-input-ring .password-toggle-btn {
+      z-index: 2;
+    }
+
+    @keyframes authInputBorderSpin {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    #loginBtn {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    #loginBtn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -110%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.36) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    #loginBtn:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.32);
+    }
+
+    #loginBtn:hover:not(:disabled)::after {
+      left: 140%;
+    }
+
+    #loginBtn:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .demo-chip {
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .demo-chip:hover {
+      border-color: var(--champagne-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(220, 38, 38, 0.14);
+    }
+
+    .demo-chip:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    .dev-credit-shine {
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 600;
+      cursor: default;
+      background: linear-gradient(110deg, var(--text-secondary) 35%, #DC2626 47%, #FCD34D 50%, #DC2626 53%, var(--text-secondary) 65%);
+      background-size: 250% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-position 0.65s ease, filter 0.3s ease;
+    }
+
+    .dev-credit-shine:hover {
+      background-position: 0% 0;
+      filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.35));
+    }
+
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-input-wrap .form-control {
+      padding-right: 42px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--text-primary);
+      background: var(--forest-green-soft);
+    }
+
+    .password-toggle-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .auth-footer-meta {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    [data-theme="dark"] .auth-footer-meta {
+      color: #E2E8F0;
+    }
+
+    [data-theme="dark"] .demo-chip {
+      color: #FFF7ED;
+    }
+
+    [data-theme="dark"] code {
+      color: #FCD34D;
+    }
+
+    .demo-chip.active {
+      border-color: #DC2626;
+      background: rgba(220, 38, 38, 0.14);
+      color: #C2410C;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.16);
+    }
+
+    [data-theme="dark"] .demo-chip.active {
+      background: rgba(220, 38, 38, 0.24);
+      color: #FCD34D;
+    }
+
+    @media (max-width: 991.98px) {
+      .auth-split {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-brand-pane {
+        display: none;
+      }
+
+      .auth-mobile-brand {
+        display: block;
+      }
+
+      .auth-theme-toggle {
+        left: auto;
+        right: 16px;
+      }
+
+      .auth-script-tagline {
+        display: none;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .auth-card {
+        padding: 28px 22px;
+      }
+
+      .auth-theme-toggle {
+        top: 14px;
+        right: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .auth-brand-pane,
+      .auth-brand-pane::before,
+      .auth-brand-pane::after,
+      .auth-brand-grid,
+      .auth-brand-logo-wrap,
+      .auth-form-pane::before,
+      .auth-card,
+      .auth-stagger-1,
+      .auth-stagger-2,
+      .auth-stagger-3,
+      .auth-stagger-4,
+      .auth-stagger-5,
+      .auth-stagger-6,
+      .auth-input-ring::before,
+      .auth-wave-star,
+      .auth-live-dot {
+        animation: none !important;
+      }
+
+      #loginBtn::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="auth-theme-toggle" id="authThemeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">
+    <i data-lucide="moon" id="themeToggleIcon"></i>
+  </button>
+
+  <div class="auth-split">
+    <aside class="auth-brand-pane">
+      <div class="auth-brand-grid" aria-hidden="true"></div>
+      <div class="auth-brand-spotlight" aria-hidden="true"></div>
+      <div style="max-width:520px; width:100%;">
+        <div class="d-flex align-items-center gap-3 mb-3 auth-stagger-1">
+          <div class="auth-brand-logo-wrap" style="width:54px;height:54px;border-radius:14px;padding:0;overflow:hidden;">
+            <img src="../assets/images/zyra-mark.png" alt="ZYRA" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div>
+            <img src="../assets/images/zyra-wordmark.svg" alt="ZYRA" style="height:24px;width:auto;display:block;">
+            <div style="font-size:12px;color:#FCD34D;letter-spacing:0.24em;opacity:0.92;margin-top:4px;font-weight:600;">HRMS</div>
+          </div>
+        </div>
+
+        <h1 style="font-size:42px;line-height:1.12;font-weight:700;color:#FFFFFF;" class="mb-2 auth-stagger-2">
+          Better People<br>
+          <span style="color:#FDE047;">Stronger Teams</span>
+        </h1>
+        <p class="auth-stagger-3" style="color:rgba(255,255,255,0.92);font-size:16px;line-height:1.5;margin-bottom:0;">
+          Simplify HR. Empower Your Workforce.
+        </p>
+
+        <div class="auth-feature-tiles auth-stagger-4">
+          <div class="auth-feature-tile">
+            <span class="auth-feature-icon"><i data-lucide="users"></i></span>
+            <span>Manage<br>Employees</span>
+          </div>
+          <div class="auth-feature-tile">
+            <span class="auth-feature-icon"><i data-lucide="calendar-check"></i></span>
+            <span>Track<br>Attendance</span>
+          </div>
+          <div class="auth-feature-tile">
+            <span class="auth-feature-icon"><i data-lucide="file-text"></i></span>
+            <span>Handle<br>Payroll</span>
+          </div>
+          <div class="auth-feature-tile">
+            <span class="auth-feature-icon"><i data-lucide="trending-up"></i></span>
+            <span>Grow<br>Together</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-showcase">
+        <img src="../assets/images/login-hero-desk.jpg" alt="ZYRA HRMS Dashboard Preview">
+      </div>
+      <svg class="auth-wave-divider" viewBox="0 0 100 900" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M100,0 L100,900 L22,900 C78,660 -6,440 46,220 C72,112 64,46 28,0 Z" fill="var(--bg-app)"></path>
+        <path d="M22,900 C78,660 -6,440 46,220 C72,112 64,46 28,0" fill="none" stroke="rgba(255, 214, 153, 0.32)" stroke-width="2"></path>
+      </svg>
+      <div class="auth-wave-stars" aria-hidden="true">
+        <span class="auth-wave-star s1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z"/></svg></span>
+        <span class="auth-wave-star s2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z"/></svg></span>
+        <span class="auth-wave-star s3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z"/></svg></span>
+        <span class="auth-wave-star s4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z"/></svg></span>
+      </div>
+    </aside>
+
+    <main class="auth-form-pane">
+      <div class="auth-script-tagline">A Smarter<br>Way to Work</div>
+      <div class="auth-center-wrap page-enter">
+        <div class="auth-mobile-brand">
+          <div class="auth-brand-badge" style="padding:0;overflow:hidden;">
+            <img src="../assets/images/zyra-mark.png" alt="ZYRA" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="auth-brand-title">
+            <img src="../assets/images/zyra-wordmark-dark.svg" alt="ZYRA" class="zyra-wordmark-light" style="height:20px;width:auto;">
+            <img src="../assets/images/zyra-wordmark.svg" alt="ZYRA" class="zyra-wordmark-dark" style="height:20px;width:auto;">
+          </div>
+          <div class="auth-brand-tagline">People. Work. Growth.</div>
+        </div>
+
+        <div class="auth-card auth-card-anim">
+          <div class="text-center mb-4">
+            <div class="auth-status-pill">
+              <span class="auth-live-dot" aria-hidden="true"></span>
+              <span id="authStatusText">Secure Cloud Workspace</span>
+            </div>
+            <h2 class="h4 mb-1" id="authGreeting">Welcome back</h2>
+            <p class="text-muted mb-0" style="font-size:13px;">Sign in to your ZYRA workspace</p>
+          </div>
+
+          <div id="loginError" class="alert alert-danger py-2 px-3 d-none" style="font-size:13px;"></div>
+
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label fw-medium">Work Email</label>
+              <div class="auth-input-ring has-leading-icon">
+                <span class="auth-input-icon"><i data-lucide="mail"></i></span>
+                <input type="email" class="form-control" id="emailInput" placeholder="name@company.com" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <label class="form-label fw-medium mb-1">Password</label>
+                <a href="forgot-password.html" class="peoply-link" style="font-size:12px;">Forgot password?</a>
+              </div>
+              <div class="auth-input-ring has-leading-icon password-input-wrap">
+                <span class="auth-input-icon"><i data-lucide="lock"></i></span>
+                <input type="password" class="form-control" id="passwordInput" placeholder="Enter your password"
+                  required>
+                <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="Show password"
+                  title="Show password">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+              <div id="capsLockHint" class="caps-lock-hint d-none">
+                <i data-lucide="alert-triangle" style="width:13px;height:13px;"></i>
+                <span>Caps Lock is ON</span>
+              </div>
+            </div>
+            <button type="submit" class="btn-peoply auth-btn-sheen w-100 justify-content-center py-2 mt-2" id="loginBtn">
+              <span>Sign In</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;" class="ms-2"></i>
+            </button>
+          </form>
+
+          <div class="mt-4 pt-3 border-top text-center">
+            <div class="text-muted mb-2" style="font-size:11.5px;">Quick access accounts (password:
+              <span style="color:#B91C1C;font-weight:600;">Peoply@123</span>):
+            </div>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button type="button" class="demo-chip" data-email="superadmin@peoply.local">Super Admin</button>
+              <button type="button" class="demo-chip" data-email="hr@peoply.local">HR Admin</button>
+              <button type="button" class="demo-chip" data-email="manager@peoply.local">Manager</button>
+              <button type="button" class="demo-chip" data-email="employee@peoply.local">Employee</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-footer-meta">
+          Role-Based Access &bull; Automated Payroll &bull; Audit Trail
+          <div><span class="dev-credit-shine">Developed by Santhosh</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/lucide.min.js"></script>
+  <script src="../assets/js/demo-mock.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script>
+    lucide.createIcons();
+    document.getElementById('authThemeBtn').onclick = () => PeoplyTheme.toggle();
+
+    // Time-aware greeting
+    (function setGreeting() {
+      const hr = new Date().getHours();
+      const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+      const statusEl = document.getElementById('authStatusText');
+      if (statusEl) statusEl.textContent = `${greet} · Secure Cloud`;
+    })();
+
+    // Smooth page-exit transition between auth pages
+    document.querySelectorAll('a.peoply-link[href]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+        e.preventDefault();
+        document.body.classList.add('auth-page-leaving');
+        setTimeout(() => { window.location.href = href; }, 170);
+      });
+    });
+
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const passwordInput = document.getElementById('passwordInput');
+    const capsLockHint = document.getElementById('capsLockHint');
+
+    function updateCapsLock(e) {
+      if (!capsLockHint || typeof e.getModifierState !== 'function') return;
+      capsLockHint.classList.toggle('d-none', !e.getModifierState('CapsLock'));
+    }
+    passwordInput.addEventListener('keydown', updateCapsLock);
+    passwordInput.addEventListener('keyup', updateCapsLock);
+    passwordInput.addEventListener('blur', () => capsLockHint && capsLockHint.classList.add('d-none'));
+    togglePasswordBtn.onclick = () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      togglePasswordBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      togglePasswordBtn.setAttribute('title', show ? 'Hide password' : 'Show password');
+      togglePasswordBtn.innerHTML = `<i data-lucide="${show ? 'eye-off' : 'eye'}"></i>`;
+      lucide.createIcons();
+    };
+    // Cursor-follow spotlight glow on the brand pane
+    const brandPane = document.querySelector('.auth-brand-pane');
+    if (brandPane) {
+      brandPane.addEventListener('mousemove', (e) => {
+        const rect = brandPane.getBoundingClientRect();
+        brandPane.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        brandPane.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    }
+
+    const emailInputEl = document.getElementById('emailInput');
+    const demoChips = document.querySelectorAll('.demo-chip');
+    demoChips.forEach((btn) => {
+      btn.onclick = () => {
+        emailInputEl.value = btn.dataset.email;
+        passwordInput.value = 'Peoply@123';
+        demoChips.forEach((c) => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.auth-input-ring').forEach((ring) => {
+          ring.classList.remove('auth-input-flash');
+          void ring.offsetWidth;
+          ring.classList.add('auth-input-flash');
+        });
+      };
+    });
+
+    emailInputEl.addEventListener('input', () => {
+      demoChips.forEach((c) => c.classList.toggle('active', c.dataset.email === emailInputEl.value.trim()));
+    });
+
+    function triggerCardShake() {
+      const card = document.querySelector('.auth-card');
+      if (!card) return;
+      card.classList.remove('auth-card-shake');
+      void card.offsetWidth;
+      card.classList.add('auth-card-shake');
+    }
+
+    function resetLoginButton() {
+      const btn = document.getElementById('loginBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Sign In</span><i data-lucide="arrow-right" style="width:16px;height:16px;" class="ms-2"></i>';
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    window.addEventListener('pageshow', resetLoginButton);
+
+    // Pre-warm Render backend as soon as login page opens so Sign In is faster
+    if (PeoplyAPI.getBaseUrl().startsWith('https://')) {
+      fetch(`${PeoplyAPI.getBaseUrl()}/auth/login/`, { method: 'OPTIONS' }).catch(() => { });
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+      errEl.classList.add('d-none');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Signing in...';
+      try {
+        const res = await PeoplyAPI.post('/auth/login/', {
+          email: emailInputEl.value.trim(),
+          password: passwordInput.value,
+        }, { skipAuth: true });
+        PeoplyAPI.setTokens(res.access, res.refresh);
+        localStorage.setItem('peoply_user', JSON.stringify(res.user));
+        btn.innerHTML = '<i data-lucide="check" style="width:16px;height:16px;" class="me-1"></i>Signed in!';
+        if (window.lucide) lucide.createIcons();
+        const role = res.user.role_name;
+        const target = (role === 'SUPER_ADMIN' || role === 'HR_ADMIN')
+          ? '../admin/dashboard.html'
+          : role === 'MANAGER'
+            ? '../manager/dashboard.html'
+            : '../employee/dashboard.html';
+        setTimeout(() => { window.location.href = target; }, 220);
+      } catch (err) {
+        errEl.textContent = err.message || 'Unable to sign in.';
+        errEl.classList.remove('d-none');
+        triggerCardShake();
+        resetLoginButton();
+      }
+    });
+  </script>
+</body>
+
+</html>
