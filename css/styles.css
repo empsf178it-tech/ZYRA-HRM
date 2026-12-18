@@ -2138,17 +2138,18 @@ img {
 
 /* Footer */
 .footer {
-  background: #12100E;
+  background: linear-gradient(180deg, #14181D 0%, #0E1115 100%);
   color: #D6D3D1;
-  padding: 56px 0 28px;
+  padding: 64px 0 28px;
+  border-top: 1px solid rgba(251, 116, 1, 0.25);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: 1.45fr 0.9fr 0.9fr 1.3fr;
   gap: 36px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-brand .brand-name {
@@ -2158,26 +2159,111 @@ img {
 .footer-brand p {
   margin-top: 14px;
   font-size: 0.9rem;
-  color: #A8A29E;
-  max-width: 340px;
+  color: #9CA3AF;
+  max-width: 330px;
+  line-height: 1.65;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #D1D5DB;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(251, 116, 1, 0.16);
+  border-color: rgba(251, 116, 1, 0.50);
+  color: #FFB35C;
 }
 
 .footer-col h4 {
-  color: #FFFFFF;
-  font-size: 0.95rem;
-  margin-bottom: 14px;
+  color: #FAFAFA;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
 }
 
-.footer-col a {
+.footer-col > a {
   display: block;
   font-size: 0.9rem;
-  color: #A8A29E;
-  margin-bottom: 9px;
+  color: #9CA3AF;
+  margin-bottom: 10px;
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.footer-col a:hover {
+.footer-col > a:hover {
   color: var(--brand-accent);
+  transform: translateX(3px);
+}
+
+.footer-contact-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.fc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #D1D5DB;
+  transition: color 0.15s ease;
+}
+
+.fc-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--brand-accent);
+  flex-shrink: 0;
+}
+
+a.fc-item:hover {
+  color: #FFB35C;
+}
+
+.fc-hours {
+  color: #9CA3AF;
+}
+
+.fc-cta {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #FFB35C;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.fc-cta:hover {
+  color: var(--brand);
   transform: translateX(3px);
 }
 
@@ -2185,10 +2271,28 @@ img {
   padding-top: 22px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
   font-size: 0.84rem;
   color: #78716C;
+}
+
+.footer-bottom-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(251, 116, 1, 0.12);
+  border: 1px solid rgba(251, 116, 1, 0.25);
+  color: #FFB35C;
+  font-size: 0.74rem;
+  font-weight: 600;
 }
 
 /* Floating WhatsApp Button */
