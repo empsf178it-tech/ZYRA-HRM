@@ -321,11 +321,11 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
     ops.push('0.8 w');
     rect(M, 130, CW, 672, 'S');
 
-    // Header Banner (#18181B)
+    // Header Banner (#1B2026)
     rgbFill(24, 24, 27);
     rect(M, 722, CW, 80, 'f');
-    // Crimson bottom accent bar (#DC2626)
-    rgbFill(220, 38, 38);
+    // Crimson bottom accent bar (#FB7401)
+    rgbFill(251, 116, 1);
     rect(M, 719, CW, 3, 'f');
 
     // Brand Left
@@ -337,14 +337,14 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
     text(M + 18, 735, 'ZYRA Enterprise HRMS  |  Bengaluru, India', 'F1', 8);
 
     // Payslip Title Right
-    rgbFill(245, 158, 11);
+    rgbFill(252, 160, 1);
     textRight(M + CW - 18, 766, 'SALARY PAYSLIP', 'F2', 13);
     rgbFill(255, 255, 255);
     textRight(M + CW - 18, 750, `${monthName} ${rec.year}`, 'F2', 9.5);
     rgbFill(214, 211, 209);
     textRight(M + CW - 18, 735, `Ref: ${refNo}`, 'F1', 8);
 
-    // Pay Period / Status Strip (#FEF2F2)
+    // Pay Period / Status Strip (#FFF6EE)
     rgbFill(254, 242, 242);
     rgbStroke(254, 202, 202);
     ops.push('0.8 w');
@@ -352,11 +352,11 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
     rgbFill(87, 83, 78);
     text(M + 26, 689, `Pay Period: ${monthName} ${rec.year}`, 'F2', 8.5);
     text(M + 215, 689, 'Paid Days: 22 / 22', 'F1', 8.5);
-    rgbFill(185, 28, 28);
+    rgbFill(224, 98, 0);
     textRight(M + CW - 26, 689, `Status: ${rec.status || 'PAID'}`, 'F2', 8.5);
 
     // Section: Employee Details
-    rgbFill(28, 25, 23);
+    rgbFill(27, 32, 38);
     text(M + 16, 656, 'EMPLOYEE DETAILS', 'F2', 9.5);
 
     const empRows = [
@@ -389,7 +389,7 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
       rgbFill(87, 83, 78);
       text(tblX + 7, yBot + 7, r[0], 'F1', 8.2);
       text(tblX + cW1 + cW2 + 7, yBot + 7, r[2], 'F1', 8.2);
-      rgbFill(28, 25, 23);
+      rgbFill(27, 32, 38);
       text(tblX + cW1 + 7, yBot + 7, r[1], 'F2', 8.2);
       text(tblX + cW1 * 2 + cW2 + 7, yBot + 7, r[3], 'F2', 8.2);
       curY = yBot;
@@ -397,7 +397,7 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
 
     // Section: Earnings & Deductions Table
     curY -= 24;
-    rgbFill(28, 25, 23);
+    rgbFill(27, 32, 38);
     text(tblX, curY, 'EARNINGS & DEDUCTIONS BREAKDOWN', 'F2', 9.5);
     curY -= 8;
 
@@ -406,7 +406,7 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
     const lblCol = halfW - amtCol; // 156.5
 
     // Table Header
-    rgbFill(28, 25, 23);
+    rgbFill(27, 32, 38);
     rect(tblX, curY - 24, tblW, 24, 'f');
     rgbFill(255, 255, 255);
     text(tblX + 8, curY - 15, 'Earnings', 'F2', 8.5);
@@ -438,7 +438,7 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
       rgbFill(55, 65, 81);
       text(tblX + 8, yBot + 7, r[0], 'F1', 8.3);
       text(tblX + halfW + 8, yBot + 7, r[2], 'F1', 8.3);
-      rgbFill(28, 25, 23);
+      rgbFill(27, 32, 38);
       textRight(tblX + halfW - 8, yBot + 7, r[1], 'F1', 8.3);
       textRight(tblX + tblW - 8, yBot + 7, r[3], 'F1', 8.3);
       curY = yBot;
@@ -451,14 +451,14 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
     ops.push('0.8 w');
     rect(tblX, totBot, tblW, 24, 'B');
     line(tblX + halfW, totBot, tblX + halfW, curY);
-    rgbFill(28, 25, 23);
+    rgbFill(27, 32, 38);
     text(tblX + 8, totBot + 8, 'Gross Earnings', 'F2', 8.8);
     textRight(tblX + halfW - 8, totBot + 8, fmt(gross), 'F2', 8.8);
     text(tblX + halfW + 8, totBot + 8, 'Total Deductions', 'F2', 8.8);
     textRight(tblX + tblW - 8, totBot + 8, fmt(totalDed), 'F2', 8.8);
     curY = totBot;
 
-    // Net Payable Box (#FEF2F2 with #DC2626 left bar)
+    // Net Payable Box (#FFF6EE with #FB7401 left bar)
     curY -= 20;
     const netH = 56;
     const netBot = curY - netH;
@@ -466,14 +466,14 @@ var PeoplyDemoMock = window.PeoplyDemoMock = (() => {
     rgbStroke(254, 202, 202);
     ops.push('1.0 w');
     rect(tblX, netBot, tblW, netH, 'B');
-    rgbFill(220, 38, 38);
+    rgbFill(251, 116, 1);
     rect(tblX, netBot, 4, netH, 'f');
 
     rgbFill(87, 83, 78);
     text(tblX + 14, netBot + 36, 'NET PAYABLE SALARY', 'F2', 8.5);
-    rgbFill(28, 25, 23);
+    rgbFill(27, 32, 38);
     text(tblX + 14, netBot + 16, `In Words: ${numberToWordsINR(net)}`, 'F1', 8.0);
-    rgbFill(185, 28, 28);
+    rgbFill(224, 98, 0);
     textRight(tblX + tblW - 14, netBot + 24, `INR ${fmt(net)}`, 'F2', 15);
 
     // Footer

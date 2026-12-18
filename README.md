@@ -1,10 +1,10 @@
-﻿# ZYRA Marketing & Sales Website
+# ZYRA Marketing & Sales Website
 
 Standalone static website for selling **ZYRA HRMS** (`People. Work. Growth.`).
 
 ## Folder Structure
 - `index.html` — Main SaaS landing page (Hero, Role Portals, 14 Modules, Comparison, Pricing, FAQ, Demo Booking)
-- `css/styles.css` — Responsive styles matching ZYRA's official crimson/gold/obsidian theme
+- `css/styles.css` — Responsive styles matching ZYRA's official Charcoal Black, Warm Orange, and Soft White theme
 - `js/config.js` — Central configuration for your live app login URL and WhatsApp sales number
 - `js/main.js` — Interactive portal tabs, pricing toggle, FAQ accordion, and demo request handler
 - `assets/ZYRA-mark.svg` — Official ZYRA logo mark

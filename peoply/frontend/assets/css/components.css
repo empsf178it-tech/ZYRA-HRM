@@ -99,12 +99,12 @@
   border-color: var(--forest-green-hover);
   color: var(--pure-white);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+  box-shadow: 0 4px 12px rgba(251, 116, 1, 0.28);
 }
 
 .btn-peoply-gold {
   background: var(--champagne-gold);
-  color: #1C1917;
+  color: #1B2026;
   border: 1px solid var(--champagne-gold);
   border-radius: var(--radius-sm);
   padding: 8px 16px;
@@ -120,7 +120,7 @@
 .btn-peoply-gold:hover {
   background: #E08200;
   border-color: #E08200;
-  color: #1C1917;
+  color: #1B2026;
   transform: translateY(-1px);
 }
 
@@ -205,7 +205,7 @@
   display: inline-block;
   font-weight: 600;
   cursor: default;
-  background: linear-gradient(110deg, var(--text-secondary) 35%, #DC2626 47%, #FCD34D 50%, #DC2626 53%, var(--text-secondary) 65%);
+  background: linear-gradient(110deg, var(--text-secondary) 35%, #FB7401 47%, #FFB35C 50%, #FB7401 53%, var(--text-secondary) 65%);
   background-size: 250% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
@@ -216,7 +216,7 @@
 
 .dev-credit-shine:hover {
   background-position: 0% 0;
-  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.35));
+  filter: drop-shadow(0 0 6px rgba(251, 116, 1, 0.35));
 }
 
 /* Tables */

@@ -1,13 +1,13 @@
 :root {
-  /* Official ZYRA Palette — Crimson & Gold Theme */
-  --forest-green: #DC2626;
-  --forest-green-hover: #B91C1C;
-  --forest-green-soft: rgba(220, 38, 38, 0.08);
-  --champagne-gold: #F59E0B;
-  --champagne-gold-soft: rgba(245, 158, 11, 0.16);
-  --soft-ivory: #FAF8F6;
-  --sage-mist: #FEF2F2;
-  --charcoal: #18181B;
+  /* Official ZYRA Palette — Charcoal Black, Warm Orange & Soft White */
+  --forest-green: #FB7401;
+  --forest-green-hover: #E06200;
+  --forest-green-soft: rgba(251, 116, 1, 0.08);
+  --champagne-gold: #FCA001;
+  --champagne-gold-soft: rgba(252, 160, 1, 0.16);
+  --soft-ivory: #F8F7F4;
+  --sage-mist: #FFF6EE;
+  --charcoal: #1B2026;
   --pure-white: #FFFFFF;
   --muted-grey: #71717A;
 
@@ -15,12 +15,12 @@
   --bg-app: var(--soft-ivory);
   --bg-surface: var(--pure-white);
   --bg-surface-alt: var(--sage-mist);
-  --bg-sidebar: #1C1917;
+  --bg-sidebar: #1B2026;
   --text-primary: var(--charcoal);
   --text-secondary: #57534E;
   --text-muted: var(--muted-grey);
-  --border-color: rgba(28, 25, 23, 0.10);
-  --border-strong: rgba(28, 25, 23, 0.18);
+  --border-color: rgba(27, 32, 38, 0.10);
+  --border-strong: rgba(27, 32, 38, 0.18);
 
   /* Status Colors (used strictly for attendance/leave/workflow states) */
   --status-success: #1F7A4D;
@@ -40,9 +40,9 @@
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 12px;
-  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
-  --shadow-sm: 0 4px 14px rgba(28, 25, 23, 0.06);
-  --shadow-md: 0 10px 30px rgba(28, 25, 23, 0.09);
+  --shadow-xs: 0 1px 2px rgba(27, 32, 38, 0.04);
+  --shadow-sm: 0 4px 14px rgba(27, 32, 38, 0.06);
+  --shadow-md: 0 10px 30px rgba(27, 32, 38, 0.09);
 
   /* Layout */
   --sidebar-width: 260px;
@@ -53,16 +53,16 @@
 }
 
 [data-theme="dark"] {
-  --bg-app: #111113;
-  --bg-surface: #18181B;
-  --bg-surface-alt: #27272A;
-  --bg-sidebar: #0E0E10;
+  --bg-app: #11151A;
+  --bg-surface: #1B2026;
+  --bg-surface-alt: #252B33;
+  --bg-sidebar: #14181D;
   --text-primary: #FAFAFA;
-  --text-secondary: #FCD34D;
+  --text-secondary: #FFB35C;
   --text-muted: #A1A1AA;
   --border-color: rgba(250, 250, 250, 0.10);
   --border-strong: rgba(250, 250, 250, 0.20);
-  --forest-green-soft: rgba(220, 38, 38, 0.16);
+  --forest-green-soft: rgba(251, 116, 1, 0.16);
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.30);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);

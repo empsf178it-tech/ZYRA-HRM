@@ -51,20 +51,20 @@
 
 @keyframes authInputFlash {
   0% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+    box-shadow: 0 0 0 0 rgba(251, 116, 1, 0.45);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.22);
+    box-shadow: 0 0 0 6px rgba(251, 116, 1, 0.22);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 0 rgba(251, 116, 1, 0);
   }
 }
 
 .auth-ambient-bg {
   background:
-    radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.08), transparent 42%),
-    radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.14), transparent 45%),
+    radial-gradient(circle at 15% 15%, rgba(251, 116, 1, 0.08), transparent 42%),
+    radial-gradient(circle at 85% 85%, rgba(252, 160, 1, 0.14), transparent 45%),
     var(--bg-app);
   position: relative;
   overflow-x: hidden;
@@ -78,7 +78,7 @@
   top: -120px;
   right: -120px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 38, 38, 0.09) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(251, 116, 1, 0.09) 0%, transparent 68%);
   pointer-events: none;
   animation: authAmbientPulse 9s ease-in-out infinite alternate;
 }
@@ -141,7 +141,7 @@
 }
 
 .auth-card-anim:hover {
-  box-shadow: 0 18px 40px rgba(28, 25, 23, 0.09);
+  box-shadow: 0 18px 40px rgba(27, 32, 38, 0.09);
 }
 
 [data-theme="dark"] .auth-card-anim:hover {
@@ -174,8 +174,8 @@
     from 0deg,
     transparent 0deg,
     transparent 215deg,
-    rgba(220, 38, 38, 0.35) 260deg,
-    #DC2626 305deg,
+    rgba(251, 116, 1, 0.35) 260deg,
+    #FB7401 305deg,
     #FFB347 335deg,
     transparent 360deg
   );
@@ -193,7 +193,7 @@
 
 .auth-input-ring:hover,
 .auth-input-ring:focus-within {
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+  box-shadow: 0 0 0 3px rgba(251, 116, 1, 0.12);
 }
 
 .auth-input-ring .form-control {
@@ -256,7 +256,7 @@
   margin-top: 4px;
   font-weight: 600;
   cursor: default;
-  background: linear-gradient(110deg, var(--text-secondary) 35%, #DC2626 47%, #FCD34D 50%, #DC2626 53%, var(--text-secondary) 65%);
+  background: linear-gradient(110deg, var(--text-secondary) 35%, #FB7401 47%, #FFB35C 50%, #FB7401 53%, var(--text-secondary) 65%);
   background-size: 250% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
@@ -267,7 +267,7 @@
 
 .dev-credit-shine:hover {
   background-position: 0% 0;
-  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.35));
+  filter: drop-shadow(0 0 6px rgba(251, 116, 1, 0.35));
 }
 
 .caps-lock-hint {

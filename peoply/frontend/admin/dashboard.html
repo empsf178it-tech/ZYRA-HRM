@@ -117,7 +117,7 @@
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       return {
         text: dark ? '#E7E5E4' : '#57534E',
-        grid: dark ? 'rgba(255, 247, 237, 0.08)' : 'rgba(28, 25, 23, 0.08)',
+        grid: dark ? 'rgba(255, 247, 237, 0.08)' : 'rgba(27, 32, 38, 0.08)',
       };
     }
 
@@ -132,8 +132,8 @@
         data: {
           labels: (data.attendance_overview || []).map((x) => x.date),
           datasets: [
-            { label: 'Present', data: (data.attendance_overview || []).map((x) => x.present), backgroundColor: '#DC2626', borderRadius: 6 },
-            { label: 'Late', data: (data.attendance_overview || []).map((x) => x.late), backgroundColor: '#F59E0B', borderRadius: 6 },
+            { label: 'Present', data: (data.attendance_overview || []).map((x) => x.present), backgroundColor: '#FB7401', borderRadius: 6 },
+            { label: 'Late', data: (data.attendance_overview || []).map((x) => x.late), backgroundColor: '#FCA001', borderRadius: 6 },
           ],
         },
         options: {
@@ -156,7 +156,7 @@
           labels: (data.department_distribution || []).map((d) => d.name),
           datasets: [{
             data: (data.department_distribution || []).map((d) => d.count),
-            backgroundColor: ['#DC2626', '#F59E0B', '#991B1B', '#FCD34D', '#3F3F46'],
+            backgroundColor: ['#FB7401', '#FCA001', '#C85200', '#FFB35C', '#3F3F46'],
             borderWidth: 0,
           }],
         },
