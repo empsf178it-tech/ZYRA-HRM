@@ -31,9 +31,9 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#hero" class="brand" aria-label="ZYRA Home">
-        <img src="assets/zyra-mark.png" alt="ZYRA Logo" width="38" height="38" class="brand-logo" style="border-radius:10px;object-fit:cover;">
+        <img src="assets/zyra-mark.png" alt="ZYRA Logo" width="42" height="42" class="brand-logo" style="border-radius:10px;object-fit:cover;">
         <div class="brand-text">
-          <img src="assets/zyra-wordmark-dark.svg" alt="ZYRA" style="height:18px;width:auto;display:block;">
+          <img src="assets/zyra-wordmark-dark.svg" alt="ZYRA" style="height:24px;width:auto;display:block;">
           <span class="brand-tag" style="margin-top:2px;">People. Work. Growth.</span>
         </div>
       </a>
@@ -42,13 +42,16 @@
         <a href="#portals">Portals</a>
         <a href="#modules">Modules</a>
         <a href="#workflow">How It Works</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#plans">Plans</a>
         <a href="#testimonials">Reviews</a>
         <a href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#" class="btn btn-ghost js-app-login" target="_blank" rel="noopener">Login</a>
+        <a href="#" class="btn btn-nav-login js-app-login" target="_blank" rel="noopener">
+          <i data-lucide="log-in"></i>
+          <span>Login</span>
+        </a>
         <a href="#demo" class="btn btn-primary btn-shine">Book Free Demo</a>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
           <i data-lucide="menu"></i>
@@ -61,7 +64,7 @@
       <a href="#portals">Portals</a>
       <a href="#modules">Modules</a>
       <a href="#workflow">How It Works</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#plans">Plans</a>
       <a href="#testimonials">Reviews</a>
       <a href="#faq">FAQ</a>
       <div class="mobile-menu-actions">
@@ -150,8 +153,8 @@
               <!-- Mini App Sidebar (matches real ZYRA dark sidebar) -->
               <aside class="dash-sidebar">
                 <div class="ds-brand">
-                  <img src="assets/zyra-mark.png" alt="ZYRA" width="20" height="20" style="border-radius:5px;object-fit:cover;">
-                  <img src="assets/zyra-wordmark.svg" alt="ZYRA" style="height:12px;width:auto;display:block;">
+                  <img src="assets/zyra-mark.png" alt="ZYRA" width="22" height="22" style="border-radius:5px;object-fit:cover;">
+                  <img src="assets/zyra-wordmark.svg" alt="ZYRA" style="height:15px;width:auto;display:block;">
                 </div>
                 <div class="ds-nav">
                   <span class="ds-item active"><i data-lucide="layout-grid"></i>Overview</span>
@@ -275,20 +278,28 @@
     <section class="metrics-strip">
       <div class="container metrics-grid">
         <div class="metric-item reveal">
+          <div class="metric-icon"><i data-lucide="layers"></i></div>
           <strong><span class="js-counter" data-target="14" data-suffix="+">0</span></strong>
-          <span>Integrated HR Modules</span>
+          <span class="metric-label">Integrated HR Modules</span>
+          <small class="metric-sub">End-to-end workforce suite</small>
         </div>
         <div class="metric-item reveal" style="--delay: 0.08s">
+          <div class="metric-icon"><i data-lucide="shield-check"></i></div>
           <strong><span class="js-counter" data-target="4" data-suffix="">0</span></strong>
-          <span>Dedicated Role Portals</span>
+          <span class="metric-label">Dedicated Role Portals</span>
+          <small class="metric-sub">Admin, HR, Manager &amp; Staff</small>
         </div>
         <div class="metric-item reveal" style="--delay: 0.16s">
+          <div class="metric-icon"><i data-lucide="zap"></i></div>
           <strong><span class="js-counter" data-target="80" data-suffix="%">0</span></strong>
-          <span>Faster Payroll Processing</span>
+          <span class="metric-label">Faster Payroll Processing</span>
+          <small class="metric-sub">Automated monthly runs</small>
         </div>
         <div class="metric-item reveal" style="--delay: 0.24s">
+          <div class="metric-icon"><i data-lucide="badge-check"></i></div>
           <strong><span class="js-counter" data-target="100" data-suffix="%">0</span></strong>
-          <span>Indian Statutory Ready</span>
+          <span class="metric-label">Indian Statutory Ready</span>
+          <small class="metric-sub">PF, ESI, PT &amp; TDS built-in</small>
         </div>
       </div>
     </section>
@@ -500,18 +511,13 @@
       </div>
     </section>
 
-    <!-- Pricing Section -->
-    <section class="section" id="pricing">
+    <!-- Plans Section -->
+    <section class="section" id="plans">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Simple, Transparent Pricing</span>
+          <span class="section-eyebrow">Flexible Editions</span>
           <h2>Plans That Grow With Your Team</h2>
-          <p>Start small and scale effortlessly. No hidden setup fees or surprise module charges.</p>
-
-          <div class="billing-toggle" role="group" aria-label="Billing Cycle">
-            <button class="billing-btn active" data-billing="monthly">Monthly</button>
-            <button class="billing-btn" data-billing="annual">Annual <span class="save-pill">Save 20%</span></button>
-          </div>
+          <p>Choose the right ZYRA edition for your team size and HR workflow — tailored to your organization.</p>
         </div>
 
         <div class="pricing-grid">
@@ -520,11 +526,10 @@
               <h3>Starter</h3>
               <p>For small teams digitizing HR &amp; attendance.</p>
               <div class="price-amount">
-                <span class="currency">₹</span>
-                <strong class="js-price" data-monthly="2,999" data-annual="2,399">2,999</strong>
-                <span class="period">/month</span>
+                <strong class="custom-price">Up to 25</strong>
+                <span class="period">employees</span>
               </div>
-              <span class="price-note">Up to 25 employees included</span>
+              <span class="price-note">Core HR &amp; Attendance Suite</span>
             </div>
             <ul class="price-list">
               <li><i data-lucide="check"></i><span>Employee Directory &amp; Profiles</span></li>
@@ -533,7 +538,7 @@
               <li><i data-lucide="check"></i><span>Employee Self-Service Portal</span></li>
               <li><i data-lucide="check"></i><span>Email &amp; Chat Support</span></li>
             </ul>
-            <a href="#demo" class="btn btn-outline btn-block js-select-plan" data-plan="Starter">Get Started</a>
+            <a href="#demo" class="btn btn-outline btn-block js-select-plan" data-plan="Starter">Request Quote</a>
           </div>
 
           <div class="price-card popular reveal" style="--delay: 0.14s">
@@ -542,11 +547,10 @@
               <h3>Growth</h3>
               <p>Complete HRMS + Indian Payroll automation.</p>
               <div class="price-amount">
-                <span class="currency">₹</span>
-                <strong class="js-price" data-monthly="5,999" data-annual="4,799">5,999</strong>
-                <span class="period">/month</span>
+                <strong class="custom-price">Up to 100</strong>
+                <span class="period">employees</span>
               </div>
-              <span class="price-note">Up to 100 employees included</span>
+              <span class="price-note">Full HRMS + Statutory Payroll</span>
             </div>
             <ul class="price-list">
               <li><i data-lucide="check"></i><span>Everything in Starter</span></li>
@@ -563,9 +567,10 @@
               <h3>Enterprise</h3>
               <p>Custom deployment, branding &amp; dedicated support.</p>
               <div class="price-amount">
-                <strong class="custom-price">Custom</strong>
+                <strong class="custom-price">Unlimited</strong>
+                <span class="period">employees</span>
               </div>
-              <span class="price-note">Unlimited employees &amp; branches</span>
+              <span class="price-note">Multi-branch &amp; Custom Hosting</span>
             </div>
             <ul class="price-list">
               <li><i data-lucide="check"></i><span>Everything in Growth</span></li>
@@ -686,37 +691,51 @@
       <div class="hero-orb orb-demo" aria-hidden="true"></div>
       <div class="container demo-grid">
         <div class="demo-copy reveal">
-          <span class="section-eyebrow">Start Today</span>
-          <h2>Ready to Upgrade Your HR &amp; Payroll?</h2>
+          <div class="demo-pill">
+            <span class="pill-dot"></span>
+            <span>Start Today</span>
+          </div>
+          <h2>Ready to Upgrade Your <span class="demo-highlight">HR &amp; Payroll?</span></h2>
           <p>Book a personalized 20-minute walkthrough of ZYRA. We'll show you how it fits your exact team size, shift rules, and payroll structure.</p>
 
           <div class="demo-highlights">
             <div class="dh-item">
-              <i data-lucide="zap"></i>
+              <div class="dh-icon"><i data-lucide="zap"></i></div>
               <div>
                 <strong>Live Product Walkthrough</strong>
                 <span>See Admin, Manager &amp; Employee portals live</span>
               </div>
             </div>
             <div class="dh-item">
-              <i data-lucide="sliders"></i>
+              <div class="dh-icon"><i data-lucide="sliders"></i></div>
               <div>
                 <strong>Tailored to Your Policies</strong>
                 <span>We map your leave, shift &amp; salary rules</span>
               </div>
             </div>
             <div class="dh-item">
-              <i data-lucide="message-circle"></i>
+              <div class="dh-icon"><i data-lucide="message-circle"></i></div>
               <div>
                 <strong>Fast WhatsApp &amp; Email Support</strong>
                 <span>Get instant answers from our product team</span>
               </div>
             </div>
           </div>
+
+          <div class="demo-trust">
+            <span><i data-lucide="check-circle-2"></i> No credit card required</span>
+            <span><i data-lucide="check-circle-2"></i> 15-min guided setup</span>
+          </div>
         </div>
 
         <div class="demo-form-card reveal" style="--delay: 0.12s">
-          <h3>Request a Free Demo</h3>
+          <div class="demo-form-header">
+            <div>
+              <h3>Request a Free Demo</h3>
+              <p class="demo-form-sub">Get a tailored walkthrough for your team</p>
+            </div>
+            <span class="demo-time-badge">20 Min • Free</span>
+          </div>
           <form id="demoForm" novalidate>
             <div class="form-row">
               <div class="form-group">
@@ -785,9 +804,9 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#hero" class="brand">
-          <img src="assets/zyra-mark.png" alt="ZYRA Logo" width="34" height="34" style="border-radius:9px;object-fit:cover;">
+          <img src="assets/zyra-mark.png" alt="ZYRA Logo" width="40" height="40" style="border-radius:9px;object-fit:cover;">
           <div class="brand-text">
-            <img src="assets/zyra-wordmark.svg" alt="ZYRA" style="height:16px;width:auto;display:block;">
+            <img src="assets/zyra-wordmark.svg" alt="ZYRA" style="height:22px;width:auto;display:block;">
             <span class="brand-tag" style="margin-top:2px;">People. Work. Growth.</span>
           </div>
         </a>
@@ -799,7 +818,7 @@
         <a href="#portals">Role Portals</a>
         <a href="#modules">HR Modules</a>
         <a href="#workflow">How It Works</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#plans">Plans</a>
         <a href="#faq">FAQ</a>
       </div>
 

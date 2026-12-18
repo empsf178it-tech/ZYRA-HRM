@@ -148,7 +148,7 @@ const PeoplyShell = (() => {
           <a href="${getDashboardHome(role)}" class="sidebar-brand-link">
             <div class="sidebar-brand-mark"><img src="../assets/images/zyra-mark.png" alt="ZYRA" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
             <div class="sidebar-brand-text">
-              <span class="sidebar-brand-name"><img src="../assets/images/zyra-wordmark.svg" alt="ZYRA" style="height:17px;width:auto;display:block;"></span>
+              <span class="sidebar-brand-name"><img src="../assets/images/zyra-wordmark.svg" alt="ZYRA" style="height:22px;width:auto;display:block;"></span>
               <span class="sidebar-brand-tagline">People. Work. Growth.</span>
             </div>
           </a>
